@@ -1,12 +1,12 @@
-apiVersion: networking.k8s.io/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: node-ingress
   annotations:
-    kubernetes.io/ingress.class: nginx
     cert-manager.io/cluster-issuer: letsencrypt-prod
     nginx.ingress.kubernetes.io/rewrite-target: /v1.0/invoke/batch-receiver/method/$1
 spec:
+  ingressClassName: nginx
   tls:
   - hosts:
     - <FQDN>
@@ -16,6 +16,9 @@ spec:
     http:
       paths:
       - path: /api/(.+)
+        pathType: ImplementationSpecific
         backend:
-          serviceName: batch-receiver-dapr
-          servicePort: 3500
+          service:
+            name: batch-receiver-dapr
+            port:
+              number: 3500

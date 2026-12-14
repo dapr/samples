@@ -1,6 +1,6 @@
 # Dapr Samples
 
->Note: Samples that are aimed at newcomers and meant to help users get started quickly with Dapr live in a separate repository, [dapr/quickstarts](https://github.com/dapr/quickstarts).
+>Note: Samples that are aimed at newcomers and meant to help users get started quickly with Dapr live in  the [dapr/quickstarts](https://github.com/dapr/quickstarts) repository.
 
 Samples in this repository showcase [Dapr](https://dapr.io/) capabilities using different languages and address a wide array of common scenarios. Some focus on specific usage patterns or a particular Dapr capability, while others are end-to-end demos leveraging several Dapr building blocks and capabilities. If you are looking for durable, long-running orchestrations, start with the [Workflow samples](#workflow).
 
